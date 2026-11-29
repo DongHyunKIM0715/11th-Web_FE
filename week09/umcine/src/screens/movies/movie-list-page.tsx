@@ -43,7 +43,7 @@ export function MovieListPage() {
   return (
     <>
       <main className="mx-auto w-[calc(100%-48px)] max-w-[1280px] flex-1 pt-6 max-sm:w-[calc(100%-36px)] max-sm:pt-[22px]">
-        <h1 className="mb-3 text-[23px] leading-[1.4] font-bold tracking-[-0.65px]">영화 목록</h1>
+        <h1 className="mb-3 text-[23px] leading-[1.4] font-bold tracking-[-0.65px]">지금 인기 있는 영화</h1>
         {moviesQuery.isPending ? <p role="status">영화 목록을 불러오는 중이에요.</p> : moviesQuery.isError ? <p role="alert">{errorMessage}</p> : movies.length === 0 ? <p>조건에 맞는 영화가 없어요.</p> : <MovieGrid movies={movies.map((movie) => toMovie(movie, bookmarkedMovieIds.includes(movie.id)))} onToggleBookmark={toggleBookmark} />}
         {moviesQuery.isSuccess && movies.length > 0 && <Pagination page={page} totalPages={totalPages} onPageChange={setPage} />}
       </main>
